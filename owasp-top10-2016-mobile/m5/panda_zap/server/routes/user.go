@@ -65,13 +65,13 @@ func (es *EchoServer) GetUser(c echo.Context) error {
 
 	userFromDB, err := es.Database.GetUser(username)
 	if err != nil {
-		es.Logger.Info(fmt.Sprintf("User '%s' not found in the database", username))
+		es.Logger.Info("User not found in the database")
 
 		return c.JSON(http.StatusNotFound,
 			map[string]string{"result": "fail", "message": err.Error()})
 	}
 
-	es.Logger.Info(fmt.Sprintf("User '%s' found in the database", username))
+	es.Logger.Info("User found in the database")
 	return c.JSON(http.StatusOK, userFromDB)
 }
 
