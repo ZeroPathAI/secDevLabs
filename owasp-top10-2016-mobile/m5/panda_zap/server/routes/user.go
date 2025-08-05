@@ -108,7 +108,7 @@ func (es *EchoServer) GetUserKeyV2(c echo.Context) error {
 
 	es.Logger.Info(fmt.Sprintf("User '%s' key found in the database", username))
 
-	return c.JSON(http.StatusOK, keyToBeReturned)
+	return c.JSON(http.StatusForbidden, map[string]string{"result": "fail", "message": "Key retrieval is not supported"})
 }
 
 // UpdateUserMessages attempts to update messages from a given user.
