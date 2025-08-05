@@ -2,7 +2,7 @@ var crypto = require('crypto')
 
 
 function hash(password, salt) {
-    const derivedKey = crypto.pbkdf2Sync(password, salt, 5000, 32, 'sha512')
+    const derivedKey = crypto.pbkdf2Sync(password, salt, 100000, 32, 'sha512')
     return derivedKey.toString('hex')
 }
 
